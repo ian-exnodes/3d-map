@@ -1,0 +1,848 @@
+{
+ "panel": "15_DH-SDD_TTP",
+ "image": {
+  "width": 14042,
+  "height": 9933
+ },
+ "metric": "x_km=(lng-106.7)*cos(10.8 deg)*111.320 ; y_km=(lat-10.8)*110.574 (local equirectangular plane, km, y north-positive)",
+ "points": [
+  {
+   "name": "vamco_conf",
+   "desc": "Vàm Cỏ Đông x Vàm Cỏ Tây confluence",
+   "px": [
+    5555.7,
+    8162.7
+   ],
+   "lnglat": [
+    106.5606128,
+    10.501821
+   ],
+   "osm": "node/898414471",
+   "residual_m": 200.4,
+   "loo_m": 226.2,
+   "residual_affine_m": 294.0,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "nhabe_conf",
+   "desc": "Sài Gòn x Đồng Nai -> Nhà Bè junction",
+   "px": [
+    6706.7,
+    6796.1
+   ],
+   "lnglat": [
+    106.7667858,
+    10.7403457
+   ],
+   "osm": "node/1336195918",
+   "residual_m": 224.7,
+   "loo_m": 244.5,
+   "residual_affine_m": 297.0,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "be_dongnai",
+   "desc": "Sông Bé x Đồng Nai confluence",
+   "px": [
+    7838.0,
+    4661.6
+   ],
+   "lnglat": [
+    106.9652578,
+    11.1080402
+   ],
+   "osm": "node/2688928234",
+   "residual_m": 194.8,
+   "loo_m": 218.2,
+   "residual_affine_m": 157.4,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "thitinh_saigon",
+   "desc": "Thị Tính x Sài Gòn confluence",
+   "px": [
+    5777.3,
+    5081.2
+   ],
+   "lnglat": [
+    106.6035986,
+    11.0395408
+   ],
+   "osm": "node/3108021679",
+   "residual_m": 174.0,
+   "loo_m": 191.2,
+   "residual_affine_m": 223.3,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "soairap_split",
+   "desc": "Nhà Bè / Soài Rạp split",
+   "px": [
+    6623.8,
+    7719.1
+   ],
+   "lnglat": [
+    106.7484602,
+    10.5787199
+   ],
+   "osm": "node/13574734368",
+   "residual_m": 208.0,
+   "loo_m": 226.7,
+   "residual_affine_m": 211.2,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "longtau_ngabay",
+   "desc": "Lòng Tàu junction (Ngã Bảy)",
+   "px": [
+    7560.7,
+    8022.9
+   ],
+   "lnglat": [
+    106.914457,
+    10.5291631
+   ],
+   "osm": "node/2934043897",
+   "residual_m": 193.5,
+   "loo_m": 213.1,
+   "residual_affine_m": 256.3,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "thanhda_n",
+   "desc": "Kênh Thanh Đa x Sài Gòn (north end)",
+   "px": [
+    6414.5,
+    6342.0
+   ],
+   "lnglat": [
+    106.7144701,
+    10.8208819
+   ],
+   "osm": "node/5333120732",
+   "residual_m": 210.7,
+   "loo_m": 230.8,
+   "residual_affine_m": 236.3,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "vcd_bacTan",
+   "desc": "Vàm Cỏ Đông junction near Bến Lức/Tân Trụ",
+   "px": [
+    5069.2,
+    7418.0
+   ],
+   "lnglat": [
+    106.4755261,
+    10.6313911
+   ],
+   "osm": "node/1608417258",
+   "residual_m": 156.2,
+   "loo_m": 171.0,
+   "residual_affine_m": 238.5,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "vcd_tram",
+   "desc": "Vàm Cỏ Đông tributary junction (Trâm)",
+   "px": [
+    3913.1,
+    5415.0
+   ],
+   "lnglat": [
+    106.273086,
+    10.9811049
+   ],
+   "osm": "node/6618696412",
+   "residual_m": 48.7,
+   "loo_m": 55.5,
+   "residual_affine_m": 136.0,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "vct_chanh",
+   "desc": "Vàm Cỏ Tây tributary junction",
+   "px": [
+    4464.0,
+    7832.3
+   ],
+   "lnglat": [
+    106.3689546,
+    10.5604739
+   ],
+   "osm": "node/898414645",
+   "residual_m": 37.6,
+   "loo_m": 43.0,
+   "residual_affine_m": 199.5,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "saigon_baphuoc",
+   "desc": "Sài Gòn river tributary junction (upstream)",
+   "px": [
+    5139.6,
+    4477.8
+   ],
+   "lnglat": [
+    106.4927897,
+    11.1440298
+   ],
+   "osm": "node/14427027462",
+   "residual_m": 207.8,
+   "loo_m": 230.8,
+   "residual_affine_m": 235.3,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "be_magiac",
+   "desc": "Sông Bé tributary junction",
+   "px": [
+    7543.1,
+    3972.8
+   ],
+   "lnglat": [
+    106.9136788,
+    11.2303566
+   ],
+   "osm": "node/1509486882",
+   "residual_m": 248.0,
+   "loo_m": 280.1,
+   "residual_affine_m": 220.1,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "dinh_comay",
+   "desc": "Sông Dinh x Cỏ May junction",
+   "px": [
+    8992.9,
+    8336.9
+   ],
+   "lnglat": [
+    107.164063,
+    10.4740637
+   ],
+   "osm": "node/2592752360",
+   "residual_m": 65.5,
+   "loo_m": 76.5,
+   "residual_affine_m": 176.4,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "be_rat",
+   "desc": "Sông Bé x Suối Rát",
+   "px": [
+    6746.7,
+    1809.7
+   ],
+   "lnglat": [
+    106.7769458,
+    11.605229
+   ],
+   "osm": "node/10910185406",
+   "residual_m": 117.7,
+   "loo_m": 332.2,
+   "residual_affine_m": 189.2,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "vcd_tayninh",
+   "desc": "Vàm Cỏ Đông junction (Tây Ninh)",
+   "px": [
+    2853.7,
+    3978.8
+   ],
+   "lnglat": [
+    106.0874305,
+    11.231372
+   ],
+   "osm": "node/1422247639",
+   "residual_m": 69.5,
+   "loo_m": 115.8,
+   "residual_affine_m": 294.7,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "vct_tracu",
+   "desc": "Vàm Cỏ Tây junction",
+   "px": [
+    3681.8,
+    7131.7
+   ],
+   "lnglat": [
+    106.2310367,
+    10.683285
+   ],
+   "osm": "node/5290903656",
+   "residual_m": 105.3,
+   "loo_m": 125.8,
+   "residual_affine_m": 66.3,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "tien_hamluong",
+   "desc": "Tiền x Hàm Luông split",
+   "px": [
+    3154.9,
+    9436.1
+   ],
+   "lnglat": [
+    106.1370599,
+    10.2827447
+   ],
+   "osm": "node/653266745",
+   "residual_m": 115.1,
+   "loo_m": 287.3,
+   "residual_affine_m": 295.0,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "vcd_trangbang",
+   "desc": "Vàm Cỏ Đông junction (Trảng Bàng)",
+   "px": [
+    3938.9,
+    5074.3
+   ],
+   "lnglat": [
+    106.2782711,
+    11.040017
+   ],
+   "osm": "node/12030998942",
+   "residual_m": 33.9,
+   "loo_m": 38.7,
+   "residual_affine_m": 112.2,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "dn_dahuoai",
+   "desc": "Đồng Nai x Đạ Huoai",
+   "px": [
+    10454.2,
+    2820.8
+   ],
+   "lnglat": [
+    107.4301422,
+    11.4244569
+   ],
+   "osm": "node/10888534997",
+   "residual_m": 100.7,
+   "loo_m": 135.7,
+   "residual_affine_m": 310.3,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "dn_dalay",
+   "desc": "Đồng Nai x Đạ Lây",
+   "px": [
+    10450.6,
+    2278.6
+   ],
+   "lnglat": [
+    107.4302899,
+    11.5187779
+   ],
+   "osm": "node/2688928374",
+   "residual_m": 59.9,
+   "loo_m": 87.6,
+   "residual_affine_m": 277.3,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "dn_dateh",
+   "desc": "Đồng Nai x Đạ Tẻh",
+   "px": [
+    10683.1,
+    2501.2
+   ],
+   "lnglat": [
+    107.4706213,
+    11.4796618
+   ],
+   "osm": "node/2688928303",
+   "residual_m": 51.6,
+   "loo_m": 76.3,
+   "residual_affine_m": 299.1,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "vcd_bao",
+   "desc": "Vàm Cỏ Đông junction (north)",
+   "px": [
+    3173.3,
+    4366.6
+   ],
+   "lnglat": [
+    106.1433884,
+    11.1636167
+   ],
+   "osm": "node/12030999275",
+   "residual_m": 41.4,
+   "loo_m": 56.5,
+   "residual_affine_m": 249.5,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "dn_cai",
+   "desc": "Đồng Nai x Sông Cái (Biên Hòa)",
+   "px": [
+    7132.6,
+    5786.4
+   ],
+   "lnglat": [
+    106.8396753,
+    10.9133707
+   ],
+   "osm": "node/10277579604",
+   "residual_m": 223.2,
+   "loo_m": 247.7,
+   "residual_affine_m": 188.3,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "dn_buong",
+   "desc": "Đồng Nai x Sông Buông",
+   "px": [
+    7309.5,
+    6286.2
+   ],
+   "lnglat": [
+    106.8712329,
+    10.8263813
+   ],
+   "osm": "node/11910784664",
+   "residual_m": 223.8,
+   "loo_m": 246.1,
+   "residual_affine_m": 223.8,
+   "used": true,
+   "method": "OSM waterway=river ways sharing this node; located by shifting projected OSM centrelines over the drawn-water mask, verified on full-res crop"
+  },
+  {
+   "name": "tsn",
+   "desc": "Tân Sơn Nhất aerodrome centroid",
+   "px": [
+    6082.9,
+    6359.7
+   ],
+   "lnglat": [
+    106.6561885,
+    10.8176457
+   ],
+   "osm": "way/54242195",
+   "residual_m": 185.9,
+   "loo_m": 203.1,
+   "residual_affine_m": 213.0,
+   "used": true,
+   "method": "area centroid (local metric plane) of the OSM outline; located by best-IoU shift of the rasterised outline vs drawn colour mask, verified on full-res crop"
+  },
+  {
+   "name": "daden",
+   "desc": "Hồ Đá Đen centroid",
+   "px": [
+    9027.6,
+    7431.4
+   ],
+   "lnglat": [
+    107.1706314,
+    10.6304573
+   ],
+   "osm": "relation/3709846",
+   "residual_m": 97.6,
+   "loo_m": 105.9,
+   "residual_affine_m": 171.9,
+   "used": true,
+   "method": "area centroid (local metric plane) of the OSM outline; located by best-IoU shift of the rasterised outline vs drawn colour mask, verified on full-res crop"
+  },
+  {
+   "name": "songray",
+   "desc": "Hồ Sông Ray centroid (DROPPED)",
+   "px": [
+    10102.3,
+    7162.2
+   ],
+   "lnglat": [
+    107.3560134,
+    10.6830984
+   ],
+   "osm": "relation/7152896",
+   "residual_m": 907.2,
+   "loo_m": null,
+   "residual_affine_m": 1024.0,
+   "used": false,
+   "method": "area centroid (local metric plane) of the OSM outline; located by best-IoU shift of the rasterised outline vs drawn colour mask, verified on full-res crop",
+   "note": "Drawn reservoir is a generalised shape with an extra northern arm not in OSM; residual ~950 m (affine) / ~790 m (poly2), clearly misidentified shape, excluded."
+  },
+  {
+   "name": "songhoa",
+   "desc": "Hồ Sông Hỏa centroid",
+   "px": [
+    10712.6,
+    7750.0
+   ],
+   "lnglat": [
+    107.4655785,
+    10.5734732
+   ],
+   "osm": "way/317106133",
+   "residual_m": 99.8,
+   "loo_m": 137.2,
+   "residual_affine_m": 229.5,
+   "used": true,
+   "method": "area centroid (local metric plane) of the OSM outline; located by best-IoU shift of the rasterised outline vs drawn colour mask, verified on full-res crop"
+  },
+  {
+   "name": "suoicac",
+   "desc": "Hồ Suối Các centroid",
+   "px": [
+    10877.8,
+    7004.1
+   ],
+   "lnglat": [
+    107.49455,
+    10.702978
+   ],
+   "osm": "way/749784831",
+   "residual_m": 125.8,
+   "loo_m": 174.8,
+   "residual_affine_m": 350.8,
+   "used": true,
+   "method": "area centroid (local metric plane) of the OSM outline; located by best-IoU shift of the rasterised outline vs drawn colour mask, verified on full-res crop"
+  },
+  {
+   "name": "kimlong",
+   "desc": "Hồ Kim Long centroid",
+   "px": [
+    9231.5,
+    7042.3
+   ],
+   "lnglat": [
+    107.2072583,
+    10.6977288
+   ],
+   "osm": "way/728076143",
+   "residual_m": 96.4,
+   "loo_m": 105.3,
+   "residual_affine_m": 157.2,
+   "used": true,
+   "method": "area centroid (local metric plane) of the OSM outline; located by best-IoU shift of the rasterised outline vs drawn colour mask, verified on full-res crop"
+  },
+  {
+   "name": "chaupha",
+   "desc": "Hồ Châu Pha centroid",
+   "px": [
+    8825.9,
+    7551.5
+   ],
+   "lnglat": [
+    107.13571,
+    10.6098335
+   ],
+   "osm": "way/271438078",
+   "residual_m": 79.8,
+   "loo_m": 86.3,
+   "residual_affine_m": 145.0,
+   "used": true,
+   "method": "area centroid (local metric plane) of the OSM outline; located by best-IoU shift of the rasterised outline vs drawn colour mask, verified on full-res crop"
+  },
+  {
+   "name": "suoirao",
+   "desc": "Hồ Suối Rao centroid",
+   "px": [
+    9867.5,
+    7645.0
+   ],
+   "lnglat": [
+    107.317853,
+    10.5928064
+   ],
+   "osm": "way/141912559",
+   "residual_m": 12.6,
+   "loo_m": 14.5,
+   "residual_affine_m": 173.8,
+   "used": true,
+   "method": "area centroid (local metric plane) of the OSM outline; located by best-IoU shift of the rasterised outline vs drawn colour mask, verified on full-res crop"
+  },
+  {
+   "name": "nghinhphong",
+   "desc": "Mũi Nghinh Phong (cape tip)",
+   "px": [
+    8538,
+    9222
+   ],
+   "lnglat": [
+    107.083721,
+    10.3204661
+   ],
+   "osm": "node/2435353682",
+   "residual_m": 86.0,
+   "loo_m": 134.2,
+   "residual_affine_m": 123.1,
+   "used": true,
+   "method": "OSM node; located manually on 3x upscaled full-res crop with OSM coastline overlay"
+  }
+ ],
+ "fit": {
+  "type": "poly2",
+  "terms": [
+   "1",
+   "x",
+   "y",
+   "x^2",
+   "x*y",
+   "y^2"
+  ],
+  "metric_to_pixel": {
+   "px": [
+    6336.573895860903,
+    51.96722848251078,
+    -0.3188145466601179,
+    0.0018367019402960782,
+    -0.0026690242772580155,
+    -0.0003755305596364218
+   ],
+   "py": [
+    6452.253735092292,
+    -0.09893337158874398,
+    -52.17199178419556,
+    -0.0005053450212860992,
+    -0.0035289687937710063,
+    0.0008422339495744381
+   ]
+  },
+  "pixel_to_metric": {
+   "terms": [
+    "1",
+    "u",
+    "v",
+    "u^2",
+    "u*v",
+    "v^2"
+   ],
+   "x": [
+    -122.35456005489162,
+    19.530507566828646,
+    -0.035161729611718665,
+    -0.013193553343125568,
+    -0.018638807944690864,
+    0.002815845971912733
+   ],
+   "y": [
+    125.03341508733321,
+    -0.1545681129163927,
+    -19.401276920691334,
+    -0.0034827634833544388,
+    0.025124359550008444,
+    0.005771292043480659
+   ],
+   "input": "u=px/1000, v=py/1000",
+   "output": "metric x,y in km",
+   "roundtrip_rms_m": 2.22,
+   "roundtrip_max_m": 10.62
+  },
+  "stats": {
+   "n": 32,
+   "rms_m": 145.4,
+   "loo_rms_m": 180.0,
+   "max_residual_m": 248.0,
+   "metres_per_pixel": 19.205
+  }
+ },
+ "alt_fit": {
+  "type": "affine",
+  "terms": [
+   "1",
+   "x",
+   "y"
+  ],
+  "metric_to_pixel": {
+   "px": [
+    6340.10023836575,
+    51.97532864787292,
+    -0.37942948029219215
+   ],
+   "py": [
+    6452.697040089027,
+    -0.14763224240070813,
+    -52.237847366066404
+   ]
+  },
+  "pixel_to_metric": {
+   "terms": [
+    "1",
+    "u",
+    "v"
+   ],
+   "x": [
+    -121.07862358243015,
+    19.239500643651105,
+    -0.1397460672363757
+   ],
+   "y": [
+    123.86751129792113,
+    -0.05437380684521137,
+    -19.142813484774535
+   ],
+   "input": "u=px/1000, v=py/1000",
+   "output": "metric x,y in km",
+   "roundtrip_rms_m": 0.0,
+   "roundtrip_max_m": 0.0
+  },
+  "stats": {
+   "n": 32,
+   "rms_m": 226.7,
+   "loo_rms_m": 254.6,
+   "max_residual_m": 350.8,
+   "metres_per_pixel": 19.191
+  }
+ },
+ "rms_m": 145.4,
+ "loo_rms_m": 180.0,
+ "max_residual_m": 248.0,
+ "metres_per_pixel": 19.205,
+ "content_px": [
+  [
+   0,
+   1025
+  ],
+  [
+   14042,
+   1025
+  ],
+  [
+   14042,
+   9933
+  ],
+  [
+   0,
+   9933
+  ]
+ ],
+ "exclude_px": [
+  {
+   "name": "title_banner_with_compass_and_notes",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     14042,
+     0
+    ],
+    [
+     14042,
+     1025
+    ],
+    [
+     0,
+     1025
+    ]
+   ]
+  },
+  {
+   "name": "legend_KI_HIEU_incl_title",
+   "polygon": [
+    [
+     290,
+     5140
+    ],
+    [
+     2815,
+     5140
+    ],
+    [
+     2815,
+     9580
+    ],
+    [
+     290,
+     9580
+    ]
+   ]
+  },
+  {
+   "name": "logos_VIUP_BCG_NIKKEN",
+   "polygon": [
+    [
+     470,
+     9690
+    ],
+    [
+     2040,
+     9690
+    ],
+    [
+     2040,
+     9840
+    ],
+    [
+     470,
+     9840
+    ]
+   ]
+  },
+  {
+   "name": "con_dao_inset",
+   "polygon": [
+    [
+     11125,
+     8225
+    ],
+    [
+     12665,
+     8225
+    ],
+    [
+     12665,
+     9320
+    ],
+    [
+     11125,
+     9320
+    ]
+   ]
+  }
+ ],
+ "same_frame": {
+  "16_DH-SDD_KVTT": {
+   "offset_px": [
+    19,
+    18
+   ],
+   "evidence": "Same canvas 14042x9933. NCC patch matching (400x400 patches, search +-120 px) at 10 map-content patches spread over the whole map (Dầu Tiếng & Trị An reservoirs, Vàm Cỏ SW, east coast, south sea mouth, northern ring road, W and NE basemap, two route labels) all give exactly B-A=(+19,+18) px with NCC 0.94-1.00 (NCC at zero shift 0.04-0.81). Frame furniture (banner logo, compass, VIUP logo) is at (0,0), legend at (-3,+2). So map content of 16 = this map translated by +19 px in x and +18 px in y, no scale/rotation difference detectable (<1 px across ~11000 px): px16 = px15 + (19,18). The Côn Đảo inset is drawn differently in 16 (no boxed inset) and is not covered by this."
+  }
+ },
+ "notes": [
+  "Fit chosen: poly2 (32 GCPs). Affine leaves systematic ~300 m residuals in NE/NW corners (projection/convergence differences); poly2 RMS 145 m vs affine 227 m, LOO 180 vs 255 m.",
+  "metric_to_pixel: px = sum(c_i * term_i(x_km, y_km)), same for py.",
+  "pixel_to_metric uses INPUTS u=px/1000, v=py/1000 (pixel divided by 1000) with the same term layout (1,u,v[,u^2,u*v,v^2]); OUTPUT is metric x,y in km. It was fitted to a dense grid of the forward model over the image (not to the GCPs) so it is the numerical inverse of the chosen forward fit; roundtrip error reported in pixel_to_metric.roundtrip_*. Then lng=106.7+x/(cos(10.8 deg)*111.320), lat=10.8+y/110.574.",
+  "All coordinates from OpenStreetMap (Overpass API), never from memory. River junctions = node shared by waterway=river ways. Polygons = area centroid of OSM way/relation outline computed in the local metric plane.",
+  "Point pixel = forward-fit prediction + local template shift (river-centreline over water-mask, or polygon IoU), each checked visually on full-resolution overlay crops; estimated pick accuracy ~2-5 px for good matches. The ~100-250 m residual floor reflects cartographic generalisation of the drawn rivers/lakes (drawn river widths are 10-40 px).",
+  "Dropped: songray (Hồ Sông Ray) - drawn shape does not match OSM. Not used (ambiguous or no clear feature): Long Thành airport (drawn rectangle much larger than OSM aerodrome), Hồ Bà Tô (IoU 0.35), Phước Hòa reservoir, Trị An / Dầu Tiếng dams (no dam drawn), several junctions with ambiguous matches.",
+  "Coverage: GCPs span px x 2854-10878, y 1810-9436. No GCP east of x~11000 (far east is grey basemap without drawn water; drawn sea/coast near Kê Gà is stylised and does not follow the real coastline). Poly2 extrapolation east of x~11000 and in the top ~800 px of content is less reliable; affine alt_fit may be safer there.",
+  "Côn Đảo inset (bottom right) is a separately scaled inset: never georeference with this fit; it is in exclude_px.",
+  "content_px is the whole map area below the title banner (the map runs to the image edges on left, right and bottom; there is no drawn border). exclude_px boxes have ~20 px margin.",
+  "Worst poly2 residuals: be_magiac 248 m, nhabe_conf 225 m, dn_buong 224 m. Worst LOO: be_rat 332 m, tien_hamluong 287 m, be_magiac 280 m."
+ ]
+}

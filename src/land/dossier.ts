@@ -6,6 +6,7 @@
  */
 import type { LngLat } from '../data/types';
 import { GROUP_LABEL, landGroup, landType } from './landTypes';
+import { PLAN2050_DISCLAIMER, PLAN2050_SOURCE, type Plan2050Sample } from './plan2050';
 import { PLANNING_DISCLAIMER, PLANNING_SOURCE, type PlanningInfo, type PlanningSummary, summarizePlanning } from './planning';
 import type { Access, LandGroup, LegalStatus, MarketStats, Parcel, ParcelMetrics } from './types';
 import { type Assumptions, type Comparable, DISCLAIMER, type Valuation } from './valuation';
@@ -52,6 +53,8 @@ export interface ValuationDossier {
   assumptions: Assumptions;
   /** Official HCMC planning at the parcel's middle point; present only when it was looked up (#59). */
   planning?: PlanningSummary;
+  /** Zone of the HCMC master plan 2025–2050 drawings at the parcel's middle point (#64); region-scale reference only. */
+  plan2050?: Plan2050Sample[];
   disclaimers: string[];
   sources: { name: string; url?: string; license?: string }[];
 }
@@ -67,6 +70,8 @@ export interface DossierInput {
   snapshotTime?: string;
   /** Planning lookup result (#59); omitted when not looked up, outside HCMC or failed. */
   planning?: PlanningInfo | null;
+  /** Master plan 2050 samples (#64); omitted or empty when outside the drawings or nothing was found. */
+  plan2050?: Plan2050Sample[] | null;
   /** Injected for deterministic tests. */
   now?: Date;
 }
@@ -93,6 +98,7 @@ function compactMetrics(m: ParcelMetrics): Omit<ParcelMetrics, 'edges'> {
 export function buildDossier(input: DossierInput): ValuationDossier {
   const { parcel, valuation } = input;
   const code = parcel.landCode;
+  const plan2050 = input.plan2050?.length ? input.plan2050.map((x) => ({ ...x })) : null;
   return {
     schema: DOSSIER_SCHEMA,
     generated: (input.now ?? new Date()).toISOString(),
@@ -129,8 +135,9 @@ export function buildDossier(input: DossierInput): ValuationDossier {
     valuation,
     assumptions: valuation.assumptions,
     ...(input.planning ? { planning: summarizePlanning(input.planning) } : {}),
-    disclaimers: [...DOSSIER_DISCLAIMERS, ...(input.planning ? [PLANNING_DISCLAIMER] : [])],
-    sources: [...DOSSIER_SOURCES, ...(input.planning ? [PLANNING_SOURCE] : [])].map((s) => ({ ...s })),
+    ...(plan2050 ? { plan2050 } : {}),
+    disclaimers: [...DOSSIER_DISCLAIMERS, ...(input.planning ? [PLANNING_DISCLAIMER] : []), ...(plan2050 ? [PLAN2050_DISCLAIMER] : [])],
+    sources: [...DOSSIER_SOURCES, ...(input.planning ? [PLANNING_SOURCE] : []), ...(plan2050 ? [PLAN2050_SOURCE] : [])].map((s) => ({ ...s })),
   };
 }
 
@@ -190,6 +197,10 @@ export function dossierToMarkdown(d: ValuationDossier): string {
       if (f.roadWidthM != null) out.push(`- Lộ giới ${f.street}${f.side ? ` (${f.side})` : ''}: ${f.roadWidthM} m`);
     }
     if (pl.extraLayers) out.push(`- Cổng còn ${pl.extraLayers} lớp quy hoạch khác (chi tiết, ngành, điều chỉnh cục bộ, công trình) chưa đọc; xem ${pl.url}`);
+  }
+  if (d.plan2050?.length) {
+    out.push('', '## Quy hoạch tổng thể TP.HCM 2025–2050 (định hướng vùng, tham khảo)');
+    for (const x of d.plan2050) out.push(`- ${x.title}: ${x.label} (sai số ghim bản vẽ ~${Math.round(x.errorM)} m)`);
   }
   out.push('', '## Lưu ý');
   for (const x of d.disclaimers) out.push(`- ${x}`);
@@ -342,6 +353,14 @@ export const DOSSIER_JSON_SCHEMA = {
           items: { type: 'object', required: ['street'], properties: { street: str, side: str, roadWidthM: num, frontageM: num, depthM: num } },
         },
         extraLayers: num,
+      },
+    },
+    plan2050: {
+      type: 'array',
+      items: {
+        type: 'object',
+        required: ['layer', 'title', 'classId', 'label', 'group', 'color', 'share', 'errorM'],
+        properties: { layer: { enum: ['landuse', 'buildability'] }, title: str, classId: str, label: str, group: str, color: str, share: num, errorM: num },
       },
     },
     disclaimers: { type: 'array', items: str, minItems: 1 },

@@ -6,6 +6,7 @@ import { GROUP_COLOR, GROUP_LABEL, LAND_TYPES, landColor, landGroup, landType } 
 import { filterOutliers, loadLive, loadMarket, marketProxy, marketStats, nearby, type NearbyListing, parseListingsCsv, setMarketProxy } from '../land/market';
 import { loadOsmParcels } from '../land/osmParcels';
 import { makeParcel } from '../land/parcels';
+import { inPlan2050Bounds, loadTilePixels, PLAN2050_DISCLAIMER, PLAN2050_LAYERS, PLAN2050_SOURCE, type Plan2050LayerId, type Plan2050Sample, samplePlan2050 } from '../land/plan2050';
 import { inHcm, interiorPoint, loadPlanning, lotMismatchNote, PLANNING_DISCLAIMER, type PlanningInfo, planningToGeoJson, portalLink } from '../land/planning';
 import type { Access, LandGroup, LegalStatus, Listing, MarketStats, Parcel, ParcelShape, Street } from '../land/types';
 import { type Assumptions, defaultAssumptions, DISCLAIMER, ringCenter, type Valuation, valueParcel } from '../land/valuation';
@@ -93,6 +94,13 @@ export class LandPanel {
   private plan: { status: 'loading' | 'ok' | 'none' | 'error' | 'outside'; info?: PlanningInfo; error?: string } | null = null;
   private planAbort: AbortController | null = null;
   private planOverlay = true;
+  /** HCMC master plan 2050 overlay (#64): independent of the portal lookup and of its HCMC box. */
+  private p2050On = false;
+  private p2050Layer: Plan2050LayerId = 'landuse';
+  private p2050Opacity = 0.65;
+  /** Samples of both drawings at the selected parcel; status 'outside' shows nothing. */
+  private p2050: { parcelId: string; status: 'loading' | 'ok' | 'outside'; samples: Partial<Record<Plan2050LayerId, Plan2050Sample | null>> } | null = null;
+  private p2050Seq = 0;
 
   constructor(
     private readonly mapView: MapView,
@@ -131,7 +139,9 @@ export class LandPanel {
     this.ensureParcels();
     this.renderAll();
     if (this.selected && !this.plan) void this.refreshPlanning();
+    if (this.selected && this.p2050?.parcelId !== this.selected.id) void this.refreshPlan2050();
     this.applyPlanningOverlay();
+    this.applyPlan2050Overlay();
   }
 
   close() {
@@ -145,6 +155,7 @@ export class LandPanel {
     this.mapView.setParcels(null);
     this.mapView.setMarket(null);
     this.mapView.setPlanning(null);
+    this.mapView.setPlan2050(null);
   }
 
   /** The selection rectangle changed: reload reference parcels (debounced) while open. */
@@ -327,6 +338,7 @@ export class LandPanel {
       this.assumptions = p ? defaultAssumptions(p) : null;
       this.syncAssumptionControls();
       void this.refreshPlanning();
+      void this.refreshPlan2050();
     }
     this.el.querySelectorAll<HTMLElement>('#land-list li').forEach((li) => li.classList.toggle('on', li.dataset.id === p?.id));
     if (fromMap) this.el.querySelector<HTMLElement>('#land-list li.on')?.scrollIntoView({ block: 'nearest' });
@@ -366,9 +378,11 @@ export class LandPanel {
       `<dl class="land-dl">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` +
       `<table class="land-table"><tbody>${edges}</tbody></table>` +
       `<div class="land-plan" id="land-plan"></div>` +
+      `<div class="land-plan" id="land-plan2050"></div>` +
       `<div class="off-row"><button class="ghost small" data-go="market">Giá thị trường →</button><button class="ghost small" data-go="value">Định giá →</button></div>`;
     box.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => this.setTab(b.dataset.go as Tab)));
     this.renderPlanning();
+    this.renderPlan2050();
   }
 
   // ---------- Planning (#59) ----------
@@ -454,6 +468,87 @@ export class LandPanel {
     box.querySelector<HTMLInputElement>('#plan-overlay')?.addEventListener('change', (e) => {
       this.planOverlay = (e.target as HTMLInputElement).checked;
       this.applyPlanningOverlay();
+    });
+  }
+
+  // ---------- Master plan 2025–2050 (#64) ----------
+
+  /** Reads both drawings at the selected parcel's middle point (at most one tile each, same origin). */
+  private async refreshPlan2050() {
+    const seq = ++this.p2050Seq;
+    const p = this.selected;
+    if (!p) {
+      this.p2050 = null;
+      return void this.renderPlan2050();
+    }
+    const [lon, lat] = interiorPoint(p.ring);
+    const layers = Object.values(PLAN2050_LAYERS);
+    if (!layers.some((l) => inPlan2050Bounds(l, lon, lat))) {
+      this.p2050 = { parcelId: p.id, status: 'outside', samples: {} };
+      return void this.renderPlan2050();
+    }
+    this.p2050 = { parcelId: p.id, status: 'loading', samples: {} };
+    this.renderPlan2050();
+    // A failed tile is "not found here", never an error that could break the other tabs.
+    const found = await Promise.all(layers.map((l) => samplePlan2050(l, lon, lat, loadTilePixels).catch(() => null)));
+    if (seq !== this.p2050Seq) return; // another parcel was selected meanwhile
+    const samples: Partial<Record<Plan2050LayerId, Plan2050Sample | null>> = {};
+    layers.forEach((l, i) => (samples[l.id] = found[i]));
+    this.p2050 = { parcelId: p.id, status: 'ok', samples };
+    this.renderPlan2050();
+    if (this.tab === 'value') this.renderValuation();
+  }
+
+  /** Samples found for the dossier (only for the parcel they were read at). */
+  private plan2050Samples(): Plan2050Sample[] {
+    const st = this.p2050;
+    if (!st || st.status !== 'ok' || st.parcelId !== this.selected?.id) return [];
+    return Object.values(st.samples).filter((x): x is Plan2050Sample => !!x);
+  }
+
+  private applyPlan2050Overlay() {
+    this.mapView.setPlan2050(!this.el.hidden && this.p2050On ? PLAN2050_LAYERS[this.p2050Layer] : null, this.p2050Opacity);
+  }
+
+  private renderPlan2050() {
+    const box = this.el.querySelector<HTMLElement>('#land-plan2050');
+    if (!box || !this.selected) return;
+    // Outside the drawings (e.g. Hà Nội) the whole block stays hidden.
+    if (this.p2050?.parcelId === this.selected.id && this.p2050.status === 'outside') return void (box.innerHTML = '');
+    const opts = Object.values(PLAN2050_LAYERS)
+      .map((l) => `<option value="${l.id}"${l.id === this.p2050Layer ? ' selected' : ''}>${esc(l.title)}</option>`)
+      .join('');
+    const ctrl =
+      `<div class="off-row small p2050-ctrl">` +
+      `<label class="opt" title="${esc(PLAN2050_SOURCE.name)}"><input id="p2050-on" type="checkbox"${this.p2050On ? ' checked' : ''} /> QH 2050</label>` +
+      `<select id="p2050-layer"${this.p2050On ? '' : ' disabled'}>${opts}</select>` +
+      `<input id="p2050-opacity" type="range" min="0.1" max="1" step="0.05" value="${this.p2050Opacity}" title="Độ đậm"${this.p2050On ? '' : ' disabled'} />` +
+      `</div>`;
+    const st = this.p2050;
+    let body = '';
+    if (st && st.parcelId === this.selected.id && st.status !== 'outside') {
+      if (st.status === 'loading') body = '<div class="muted small">Đang đọc bản vẽ QH 2050…</div>';
+      else {
+        const row = (k: string, x: Plan2050Sample | null | undefined) =>
+          `<dt>${k}</dt><dd>${x ? `<i class="plan-sw" style="background:${esc(x.color)}"></i>${esc(x.label)} <span class="muted small">(sai số ~${nf(x.errorM)} m)</span>` : '<span class="muted">không xác định tại điểm này</span>'}</dd>`;
+        body =
+          `<dl class="land-dl">${row('Định hướng 2050', st.samples.landuse)}${row('Đất xây dựng', st.samples.buildability)}</dl>` +
+          `<div class="muted small">Nguồn: ${esc(PLAN2050_SOURCE.name)}. ${esc(PLAN2050_DISCLAIMER)}</div>`;
+      }
+    }
+    box.innerHTML = '<div class="strong small">Quy hoạch tổng thể TP.HCM 2025–2050</div>' + ctrl + body;
+    box.querySelector<HTMLInputElement>('#p2050-on')!.addEventListener('change', (e) => {
+      this.p2050On = (e.target as HTMLInputElement).checked;
+      this.applyPlan2050Overlay();
+      this.renderPlan2050();
+    });
+    box.querySelector<HTMLSelectElement>('#p2050-layer')!.addEventListener('change', (e) => {
+      this.p2050Layer = (e.target as HTMLSelectElement).value as Plan2050LayerId;
+      this.applyPlan2050Overlay();
+    });
+    box.querySelector<HTMLInputElement>('#p2050-opacity')!.addEventListener('input', (e) => {
+      this.p2050Opacity = Number((e.target as HTMLInputElement).value);
+      this.applyPlan2050Overlay();
     });
   }
 
@@ -643,6 +738,7 @@ export class LandPanel {
       marketSource: mk.data.source,
       snapshotTime: mk.data.generated || undefined,
       planning: this.plan?.status === 'ok' ? this.plan.info : null,
+      plan2050: this.plan2050Samples(),
     });
     return { v, dossier };
   }

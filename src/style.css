@@ -241,9 +241,14 @@ body.preview #btn-example, body.preview #btn-google, body.preview #btn-back, bod
 .land-links { color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; }
 .land-notes { margin: 0; padding-left: 18px; font-size: 12px; color: var(--muted); }
 .land-plan { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
+.land-plan:empty { display: none; }
 .land-plan .land-table td:first-child { text-align: left; }
 .land-plan-err { color: #f3b4a4; }
 .plan-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(255, 255, 255, 0.25); }
+.p2050-ctrl { align-items: center; flex-wrap: nowrap; }
+.p2050-ctrl input[type='checkbox'] { flex: none; min-width: 0; }
+.p2050-ctrl select { flex: none; }
+.p2050-ctrl input[type='range'] { min-width: 70px; }
 .conf-high { color: var(--ok); }
 .conf-medium { color: var(--accent-2); }
 .conf-low { color: #ff6b6b; }

@@ -8,6 +8,7 @@ import { DEFAULT_LOCATION } from '../config';
 import type { BBox } from '../data/types';
 
 import { OFM_STYLE } from '../data/openfreemap';
+import { PLAN2050_SOURCE, type Plan2050Layer, plan2050Tiles } from '../land/plan2050';
 
 /** OpenFreeMap dark style (OSM data, no key, no rate limit — #17). */
 const STYLE = OFM_STYLE;
@@ -42,6 +43,11 @@ export class MapView {
     this.map = new MapLibreMap({ container, style, center, zoom, attributionControl: { compact: true } });
     this.map.addControl(new NavigationControl({ showCompass: true }), 'bottom-right');
     this.map.addControl(new ScaleControl({ unit: 'metric' }), 'bottom-left');
+    // The QH 2050 bounds are a rectangle but tiles exist only inside the city (#64): the missing
+    // ones are expected, so their errors are dropped. Others are logged as MapLibre does by default.
+    this.map.on('error', (e) => {
+      if ((e as { sourceId?: string }).sourceId !== 'plan2050') console.error(e.error);
+    });
     // Prefer Vietnamese names on the basemap.
     this.map.on('style.load', () => {
       for (const layer of this.map.getStyle().layers ?? []) {
@@ -337,6 +343,54 @@ export class MapView {
   setPlanning(fc: GeoJSON.FeatureCollection | null) {
     this.planning = fc ?? EMPTY;
     (this.map.getSource('planning') as GeoJSONSource | undefined)?.setData(this.planning);
+  }
+
+  /** Master plan 2050 overlay (#64): wanted layer and opacity, applied once the map has loaded. */
+  private plan2050: { layer: Plan2050Layer; opacity: number } | null = null;
+  /** Layer id whose tiles the 'plan2050' source currently holds. */
+  private plan2050Source: string | null = null;
+
+  /**
+   * Shows a georeferenced drawing of the HCMC master plan 2025–2050 as a raster under the
+   * portal's zoning cells, or hides it (null). The source is only created when first shown;
+   * switching drawings replaces it.
+   */
+  setPlan2050(layer: Plan2050Layer | null, opacity = 0.65) {
+    this.plan2050 = layer ? { layer, opacity } : null;
+    this.whenLoaded(() => this.applyPlan2050());
+  }
+
+  private applyPlan2050() {
+    const m = this.map;
+    const want = this.plan2050;
+    if (!want) {
+      if (m.getLayer('plan2050')) m.setLayoutProperty('plan2050', 'visibility', 'none');
+      return;
+    }
+    const { layer, opacity } = want;
+    if (this.plan2050Source !== layer.id && m.getSource('plan2050')) {
+      if (m.getLayer('plan2050')) m.removeLayer('plan2050');
+      m.removeSource('plan2050');
+      this.plan2050Source = null;
+    }
+    if (!m.getSource('plan2050')) {
+      m.addSource('plan2050', {
+        type: 'raster',
+        tiles: [plan2050Tiles(layer)],
+        tileSize: 256,
+        minzoom: layer.minzoom,
+        // Beyond maxzoom MapLibre overscales the z12 tiles.
+        maxzoom: layer.maxzoom,
+        bounds: layer.bounds,
+        attribution: PLAN2050_SOURCE.name,
+      });
+      this.plan2050Source = layer.id;
+    }
+    if (!m.getLayer('plan2050')) {
+      m.addLayer({ id: 'plan2050', type: 'raster', source: 'plan2050', paint: { 'raster-opacity': opacity, 'raster-fade-duration': 0 } }, m.getLayer('planning-fill') ? 'planning-fill' : undefined);
+    }
+    m.setPaintProperty('plan2050', 'raster-opacity', opacity);
+    m.setLayoutProperty('plan2050', 'visibility', 'visible');
   }
 
   /** Shows market listings as points or clears them. */

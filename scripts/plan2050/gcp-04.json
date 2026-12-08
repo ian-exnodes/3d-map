@@ -1,0 +1,456 @@
+{
+ "panel": "04_DG-DXD_TTP",
+ "image": {
+  "width": 14042,
+  "height": 9933
+ },
+ "metric": "km; x=(lng-106.7)*cos(10.8deg)*111.320, y=(lat-10.8)*110.574",
+ "points": [
+  {
+   "name": "Phuoc Tinh spit tip (Cua Lap mouth)",
+   "px": [
+    8737,
+    9321
+   ],
+   "lnglat": [
+    107.1768564,
+    10.4008704
+   ],
+   "osm": "node/2422769586 (coastline way/1540174623)",
+   "used": true,
+   "residual_m": 74.4
+  },
+  {
+   "name": "Mui Den Do land tip (Sai Gon/Dong Nai confluence)",
+   "px": [
+    5619,
+    6812
+   ],
+   "lnglat": [
+    106.7471834,
+    10.7446583
+   ],
+   "osm": "way/289854266 (Song Sai Gon riverbank) vertex 370",
+   "used": true,
+   "residual_m": 105.6
+  },
+  {
+   "name": "Dau Tieng reservoir inlet apex",
+   "px": [
+    2748,
+    2380
+   ],
+   "lnglat": [
+    106.35475,
+    11.352
+   ],
+   "osm": "way/68734482 between vertices 5 and 108 (interpolated)",
+   "used": true,
+   "residual_m": 46.5
+  },
+  {
+   "name": "Boundary corner c1 near QL13",
+   "px": [
+    4626,
+    2107
+   ],
+   "lnglat": [
+    106.6132392,
+    11.387468
+   ],
+   "osm": "way/1200988859 vertex 527 (relation/1973756)",
+   "used": true,
+   "residual_m": 25.9
+  },
+  {
+   "name": "Boundary peak c3",
+   "px": [
+    6165,
+    2124
+   ],
+   "lnglat": [
+    106.8250462,
+    11.38418
+   ],
+   "osm": "way/1134404424 vertex 769 (relation/1973756)",
+   "used": true,
+   "residual_m": 26.4
+  },
+  {
+   "name": "Islet W tip near Long Son (Thi Vai mouth)",
+   "px": [
+    7497,
+    8673
+   ],
+   "lnglat": [
+    107.0058601,
+    10.4896861
+   ],
+   "osm": "node/367337939 (coastline way/1553172483)",
+   "used": true,
+   "residual_m": 7.1
+  },
+  {
+   "name": "Binh Chau land border meets coast",
+   "px": [
+    11597,
+    8084
+   ],
+   "lnglat": [
+    107.5704034,
+    10.5674135
+   ],
+   "osm": "way/140642187 vertex 2",
+   "used": true,
+   "residual_m": 7.9
+  },
+  {
+   "name": "W boundary corner w1",
+   "px": [
+    2770,
+    5017
+   ],
+   "lnglat": [
+    106.3567007,
+    10.9915971
+   ],
+   "osm": "way/1542781856 vertex 99 (relation/1973756)",
+   "used": true,
+   "residual_m": 6.3
+  },
+  {
+   "name": "Boundary corner w2",
+   "px": [
+    4049,
+    5671
+   ],
+   "lnglat": [
+    106.5325466,
+    10.9014489
+   ],
+   "osm": "way/486718196 vertex 6 (relation/1973756)",
+   "used": true,
+   "residual_m": 16.9
+  },
+  {
+   "name": "SW boundary corner w3",
+   "px": [
+    3552,
+    6736
+   ],
+   "lnglat": [
+    106.4635618,
+    10.7565046
+   ],
+   "osm": "way/684805597 vertex 5 (relation/1973756)",
+   "used": true,
+   "residual_m": 13.1
+  },
+  {
+   "name": "Ho Da Ban centroid",
+   "px": [
+    6408.6,
+    4044.4
+   ],
+   "lnglat": [
+    106.858202,
+    11.122957
+   ],
+   "osm": "way/32749874 polygon area centroid",
+   "used": true,
+   "residual_m": 101.7
+  },
+  {
+   "name": "Can Gio SW land tip (Soai Rap mouth)",
+   "px": [
+    6211,
+    9350
+   ],
+   "lnglat": [
+    106.8288959,
+    10.3974942
+   ],
+   "osm": "node/367463466 (coastline way/486580897)",
+   "used": true,
+   "residual_m": 66.1
+  },
+  {
+   "name": "Nha Be land tip (Soai Rap/Long Tau fork)",
+   "px": [
+    5770,
+    7365
+   ],
+   "lnglat": [
+    106.7687358,
+    10.6695486
+   ],
+   "osm": "way/289854270 (Song Nha Be) vertex 1",
+   "used": true,
+   "residual_m": 30.2
+  },
+  {
+   "name": "NE boundary bump (Dong Nai river, Tan Uyen)",
+   "px": [
+    6943,
+    3136
+   ],
+   "lnglat": [
+    106.9317044,
+    11.2455738
+   ],
+   "osm": "way/486436626 vertex 673 (relation/1973756)",
+   "used": true,
+   "residual_m": 23.5
+  },
+  {
+   "name": "Xuyen Moc NE boundary apex",
+   "px": [
+    10687,
+    6348
+   ],
+   "lnglat": [
+    107.4454831,
+    10.8049357
+   ],
+   "osm": "way/1545619570 vertex 161 (relation/1973756)",
+   "used": true,
+   "residual_m": 34.7
+  },
+  {
+   "name": "North tip boundary (Phu Giao)",
+   "px": [
+    5911,
+    1338
+   ],
+   "lnglat": [
+    106.7901552,
+    11.4916533
+   ],
+   "osm": "way/1200988853 vertex 46 (relation/1973756)",
+   "used": true,
+   "residual_m": 27.0
+  },
+  {
+   "name": "Ho Da Den centroid (weak)",
+   "px": [
+    8714.2,
+    7646.2
+   ],
+   "lnglat": [
+    107.170634,
+    10.630454
+   ],
+   "osm": "relation/3709846 polygon area centroid",
+   "used": false,
+   "residual_m": 380.5,
+   "note": "drawn lake shape differs from OSM; centroid ~24 px off; kept as check only"
+  }
+ ],
+ "fit": {
+  "type": "affine",
+  "terms": [
+   "1",
+   "x",
+   "y"
+  ],
+  "metric_to_pixel": {
+   "px": [
+    5268.240390069058,
+    66.44750911241134,
+    -0.17435016290194089
+   ],
+   "py": [
+    6409.596985356031,
+    -0.3050071672753963,
+    -66.25524298673389
+   ]
+  },
+  "pixel_to_metric": {
+   "terms": [
+    "1",
+    "x",
+    "y"
+   ],
+   "x": [
+    -79.02940533417569,
+    15.049273222509354,
+    -0.03959003337774607
+   ],
+   "y": [
+    97.10477869470574,
+    -0.06929332074233997,
+    -15.09294528700515
+   ]
+  },
+  "rms_m": 49.3,
+  "loo_rms_m": 58.1,
+  "max_residual_m": 105.6
+ },
+ "alt_fit": {
+  "type": "poly2",
+  "terms": [
+   "1",
+   "x",
+   "y",
+   "x^2",
+   "x*y",
+   "y^2"
+  ],
+  "metric_to_pixel": {
+   "px": [
+    5268.888685758354,
+    66.43569030599714,
+    -0.1735306351861038,
+    0.0002696745227792356,
+    0.0008051213640368105,
+    -0.0003196912402889836
+   ],
+   "py": [
+    6411.130830504381,
+    -0.22211784709730875,
+    -66.16766272087197,
+    -0.0013463965764936886,
+    -0.002640245116842094,
+    -0.0016406644952141414
+   ]
+  },
+  "pixel_to_metric": {
+   "terms": [
+    "1",
+    "x",
+    "y",
+    "x^2",
+    "x*y",
+    "y^2"
+   ],
+   "x": [
+    -78.94125371259496,
+    15.043734998623481,
+    -0.06795230543507758,
+    -0.0009098168940657978,
+    0.002780242775192404,
+    0.0010817207523643063
+   ],
+   "y": [
+    97.10263650410938,
+    -0.06034513690145119,
+    -15.08780618650646,
+    -0.004551455335851578,
+    0.009006418656504912,
+    -0.005662274263067771
+   ]
+  },
+  "rms_m": 41.2,
+  "loo_rms_m": 61.5,
+  "max_residual_m": 104.4
+ },
+ "rms_m": 49.3,
+ "loo_rms_m": 58.1,
+ "max_residual_m": 105.6,
+ "metres_per_pixel": 15.071,
+ "content_px": [
+  [
+   20,
+   1041
+  ],
+  [
+   14022,
+   1041
+  ],
+  [
+   14022,
+   9932
+  ],
+  [
+   20,
+   9932
+  ]
+ ],
+ "exclude_px": [
+  {
+   "name": "title_banner",
+   "polygon": [
+    [
+     0,
+     0
+    ],
+    [
+     14042,
+     0
+    ],
+    [
+     14042,
+     1041
+    ],
+    [
+     0,
+     1041
+    ]
+   ]
+  },
+  {
+   "name": "legend",
+   "polygon": [
+    [
+     366,
+     5405
+    ],
+    [
+     2600,
+     5405
+    ],
+    [
+     2600,
+     9480
+    ],
+    [
+     366,
+     9480
+    ]
+   ]
+  },
+  {
+   "name": "logos",
+   "polygon": [
+    [
+     366,
+     9480
+    ],
+    [
+     2440,
+     9480
+    ],
+    [
+     2440,
+     9933
+    ],
+    [
+     366,
+     9933
+    ]
+   ]
+  },
+  {
+   "name": "con_dao_inset",
+   "polygon": [
+    [
+     11360,
+     8664
+    ],
+    [
+     13310,
+     8664
+    ],
+    [
+     13310,
+     9933
+    ],
+    [
+     11360,
+     9933
+    ]
+   ]
+  }
+ ],
+ "notes": "Fit chosen: affine (LOO RMS 58.1 m vs poly2 61.5 m; poly2 not better). metric_to_pixel: px,py = sum(coef*term) with x,y in km of the local metric plane. pixel_to_metric: x,y(km) = sum(coef*term) with term variables x=px/1000, y=py/1000 (pixel divided by 1000), same term order; its fit RMS is 49.3 m. Residual_m = pixel residual mapped to metres through the fit Jacobian. Banner (beige) ends at y=1020, so content starts at y=1041; the image has no frame, so content runs to the image edges (20 px inset left/right). Background outside HCMC (grey Đồng Nai/Tây Ninh base map, sea) is still map area. 'ĐI ...' labels are left in. The legend has no box: its extent comes from the text bbox (x 386-2560, y 5425-9450) plus 20 px. Most points are OSM boundary vertices (relation/1973756 member ways) or coastline nodes; the drawn boundary follows OSM closely (about 6 px ICP RMS), but that boundary agreement also seeded the rough model used to find the points. Hồ Đá Đen centroid is listed with used=false (shape mismatch, 380 m off). No used point was dropped: all are within 7 px. Mũi Đèn Đỏ (fuzzy drawn tip, about ±8 px) and the Đá Bàn centroid are the weakest. The bottom edge cuts off the tip of the Vũng Tàu peninsula. The Côn Đảo inset is at a different scale/position and must not be georeferenced with this fit."
+}

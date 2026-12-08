@@ -203,4 +203,18 @@ describe('dossier integration', () => {
     expect(md).toMatch(/Lộ giới Nguyễn Huệ 2/);
     expect(summarizePlanning(info).frontages.length).toBe(info.frontages.length);
   });
+
+  it('adds master plan 2050 samples with their source, disclaimer and Markdown only when present (#64)', () => {
+    const none = buildDossier({ parcel, comparables: [], stats, valuation: val, radiusM: 1000, plan2050: [] });
+    expect(none.plan2050).toBeUndefined();
+    expect(none.sources.some((s) => /2025–2050/.test(s.name))).toBe(false);
+    const sample = { layer: 'landuse' as const, title: 'Sử dụng đất 2050', classId: 'urban', label: 'Đất đô thị', group: 'urban', color: '#e6783c', share: 0.8, errorM: 250 };
+    const d = buildDossier({ parcel, comparables: [], stats, valuation: val, radiusM: 1000, plan2050: [sample] });
+    expect(d.plan2050).toEqual([sample]);
+    expect(d.sources.some((s) => /2025–2050/.test(s.name) && /issues\/64/.test(s.url ?? ''))).toBe(true);
+    expect(d.disclaimers.join(' ')).toMatch(/không dùng cho từng thửa/);
+    const md = dossierToMarkdown(d);
+    expect(md).toMatch(/## Quy hoạch tổng thể TP\.HCM 2025–2050/);
+    expect(md).toMatch(/Sử dụng đất 2050: Đất đô thị \(sai số ghim bản vẽ ~250 m\)/);
+  });
 });
