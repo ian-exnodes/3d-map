@@ -1,14 +1,15 @@
 /**
  * "QH 2050" layer (#64): two drawings of the HCMC master plan 2025–2050 (land use, drawing 15;
  * buildability, drawing 04), georeferenced offline by scripts/plan2050 and cut into XYZ WebP
- * tiles under <APP_ROOT>/plan2050/<layer>/{z}/{x}/{y}.webp. Tiles with nothing drawn are absent
- * (404). The drawings have no vector data, so the class at a point is read back from the tile
+ * tiles under <APP_ROOT>/plan2050/<layer>/{z}/{x}/{y}.webp. Tiles with nothing drawn are absent;
+ * the ones present are listed in plan2050Index.ts so missing ones are never requested. The drawings have no vector data, so the class at a point is read back from the tile
  * pixels and matched against the legend colours.
  *
  * Pure functions except `loadTilePixels`, which needs a browser (fetch + createImageBitmap) and
  * is only called on demand.
  */
 import { APP_ROOT } from '../config';
+import { PLAN2050_TILE_INDEX } from './plan2050Index';
 import { BUILDABILITY_CLASSES, LANDUSE_CLASSES, type Plan2050Class } from './plan2050Legend';
 
 export type Plan2050LayerId = 'landuse' | 'buildability';
@@ -71,8 +72,39 @@ export function rootUrl(path: string, root = APP_ROOT): string {
   return /^[a-z][a-z0-9+.-]*:/i.test(root) ? new URL(path, root).href : root + path;
 }
 
-/** Absolute (in the browser) tile template of a layer, for MapLibre. `new URL` escapes the braces, so they are put back. */
-export const plan2050Tiles = (layer: Plan2050Layer, root = APP_ROOT) => rootUrl(layer.tiles, root).replace(/%7B/gi, '{').replace(/%7D/gi, '}');
+const tileSets = new Map<string, Set<string>>();
+
+/** Whether the tile exists under public/plan2050/<layer>/ (see scripts/plan2050/tile_index.mjs). */
+export function hasPlan2050Tile(layerId: string, z: number, x: number, y: number): boolean {
+  let set = tileSets.get(layerId);
+  if (!set) tileSets.set(layerId, (set = new Set((PLAN2050_TILE_INDEX[layerId] ?? '').split(' ').filter(Boolean))));
+  return set.has(`${z}/${x}/${y}`);
+}
+
+/** MapLibre protocol for the overlay: `plan2050://<layer>/{z}/{x}/{y}`, see `loadPlan2050Tile`. */
+export const PLAN2050_PROTOCOL = 'plan2050';
+export const plan2050ProtocolTiles = (layer: Plan2050Layer) => `${PLAN2050_PROTOCOL}://${layer.id}/{z}/{x}/{y}`;
+
+/**
+ * Loads one overlay tile for MapLibre's addProtocol. A tile that is not in the index resolves
+ * with an empty buffer, which MapLibre draws as transparent, instead of a request that would 404.
+ */
+export async function loadPlan2050Tile(
+  url: string,
+  signal?: AbortSignal,
+  root = APP_ROOT,
+  fetchFn: typeof fetch = (...a) => fetch(...a),
+): Promise<{ data: ArrayBuffer }> {
+  const m = /^plan2050:\/\/([a-z]+)\/(\d+)\/(\d+)\/(\d+)$/.exec(url);
+  const layer = m && (PLAN2050_LAYERS as Record<string, Plan2050Layer | undefined>)[m[1]];
+  if (!m || !layer) throw new Error(`Bad plan2050 tile URL: ${url}`);
+  const [z, x, y] = [Number(m[2]), Number(m[3]), Number(m[4])];
+  if (!hasPlan2050Tile(layer.id, z, x, y)) return { data: new ArrayBuffer(0) };
+  const href = rootUrl(layer.tiles.replace('{z}', String(z)).replace('{x}', String(x)).replace('{y}', String(y)), root);
+  const res = await fetchFn(href, { signal });
+  if (!res.ok) throw new Error(`plan2050 tile ${z}/${x}/${y}: HTTP ${res.status}`);
+  return { data: await res.arrayBuffer() };
+}
 
 export function inPlan2050Bounds(layer: Plan2050Layer, lng: number, lat: number): boolean {
   const [w, s, e, n] = layer.bounds;
@@ -173,11 +205,12 @@ export type PixelLoader = (url: string) => Promise<{ data: Uint8ClampedArray; wi
 
 const hex = (c: Rgb) => `#${c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('')}`;
 
-/** Class of a layer at a point, read from its maxzoom tile; null outside, on a missing tile or when unclear. */
+/** Class of a layer at a point, read from its maxzoom tile; null outside, on a missing tile (not requested) or when unclear. */
 export async function samplePlan2050(layer: Plan2050Layer, lng: number, lat: number, loadPixels: PixelLoader, root = APP_ROOT): Promise<Plan2050Sample | null> {
   if (!inPlan2050Bounds(layer, lng, lat)) return null;
   const z = layer.maxzoom;
   const t = lngLatToTilePixel(lng, lat, z);
+  if (!hasPlan2050Tile(layer.id, z, t.x, t.y)) return null;
   const url = rootUrl(layer.tiles.replace('{z}', String(z)).replace('{x}', String(t.x)).replace('{y}', String(t.y)), root);
   const img = await loadPixels(url);
   if (!img) return null;

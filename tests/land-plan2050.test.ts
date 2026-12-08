@@ -1,15 +1,35 @@
 import { describe, expect, it } from 'vitest';
 import {
   classifyWindow,
+  hasPlan2050Tile,
   inPlan2050Bounds,
+  loadPlan2050Tile,
   lngLatToTilePixel,
   nearestClass,
   type Plan2050Layer,
   PLAN2050_LAYERS,
-  plan2050Tiles,
+  plan2050ProtocolTiles,
   samplePlan2050,
 } from '../src/land/plan2050';
+import { PLAN2050_TILE_INDEX } from '../src/land/plan2050Index';
 import type { Plan2050Class } from '../src/land/plan2050Legend';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+/** Tiles on disk under public/plan2050/<layer>/ as sorted "z/x/y" keys (same order as tile_index.mjs). */
+function tilesOnDisk(dir: string): string[] {
+  const keys: number[][] = [];
+  for (const z of readdirSync(dir)) {
+    if (!/^\d+$/.test(z)) continue;
+    for (const x of readdirSync(join(dir, z))) {
+      for (const f of readdirSync(join(dir, z, x))) {
+        const m = /^(\d+)\.webp$/.exec(f);
+        if (m) keys.push([Number(z), Number(x), Number(m[1])]);
+      }
+    }
+  }
+  return keys.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map((k) => k.join('/'));
+}
 
 // Own small legend: the real LANDUSE/BUILDABILITY lists are filled separately (#64).
 const URBAN: Plan2050Class = { id: 'urban', label: 'Đất đô thị', rgb: [230, 120, 60], group: 'urban' };
@@ -147,11 +167,48 @@ describe('samplePlan2050', () => {
   });
 });
 
-describe('plan2050Tiles', () => {
-  it('keeps the {z}/{x}/{y} placeholders when the root is an absolute URL', () => {
-    expect(plan2050Tiles(PLAN2050_LAYERS.landuse, 'http://127.0.0.1:4173/')).toBe('http://127.0.0.1:4173/plan2050/landuse/{z}/{x}/{y}.webp');
+describe('tile index and protocol (#64)', () => {
+  it('lists exactly the tiles under public/plan2050 (re-run scripts/plan2050/tile_index.mjs)', () => {
+    for (const id of Object.keys(PLAN2050_LAYERS)) {
+      expect(PLAN2050_TILE_INDEX[id]).toBe(tilesOnDisk(`public/plan2050/${id}`).join(' '));
+    }
   });
-  it('keeps a relative root as is', () => {
-    expect(plan2050Tiles(PLAN2050_LAYERS.buildability, '../')).toBe('../plan2050/buildability/{z}/{x}/{y}.webp');
+
+  it('knows which tiles exist', () => {
+    expect(hasPlan2050Tile('landuse', 12, 3262, 1924)).toBe(true); // Quận 1
+    expect(hasPlan2050Tile('landuse', 12, 3264, 1925)).toBe(false); // Nhơn Trạch, outside the city
+    expect(hasPlan2050Tile('nope', 12, 3262, 1924)).toBe(false);
+  });
+
+  it('builds protocol URLs per layer', () => {
+    expect(plan2050ProtocolTiles(PLAN2050_LAYERS.buildability)).toBe('plan2050://buildability/{z}/{x}/{y}');
+  });
+
+  it('resolves a missing tile with an empty buffer and without a request', async () => {
+    const urls: string[] = [];
+    const fetchFn = (async (u: string) => (urls.push(u), new Response(null, { status: 404 }))) as unknown as typeof fetch;
+    expect((await loadPlan2050Tile('plan2050://landuse/12/3264/1925', undefined, 'https://x.test/app/', fetchFn)).data.byteLength).toBe(0);
+    expect(urls).toEqual([]);
+  });
+
+  it('fetches a present tile under the app root', async () => {
+    const urls: string[] = [];
+    const fetchFn = (async (u: string) => (urls.push(u), new Response(new Uint8Array([1, 2, 3])))) as unknown as typeof fetch;
+    const r = await loadPlan2050Tile('plan2050://landuse/12/3262/1924', undefined, 'https://x.test/app/', fetchFn);
+    expect(urls).toEqual(['https://x.test/app/plan2050/landuse/12/3262/1924.webp']);
+    expect(r.data.byteLength).toBe(3);
+  });
+
+  it('rejects on an HTTP error or a malformed URL', async () => {
+    const fetchFn = (async () => new Response(null, { status: 500 })) as unknown as typeof fetch;
+    await expect(loadPlan2050Tile('plan2050://landuse/12/3262/1924', undefined, './', fetchFn)).rejects.toThrow('HTTP 500');
+    await expect(loadPlan2050Tile('plan2050://other/12/1/1', undefined, './', fetchFn)).rejects.toThrow('Bad plan2050');
+  });
+
+  it('samplePlan2050 skips tiles that do not exist', async () => {
+    const urls: string[] = [];
+    // Inside the bounds rectangle, outside the city (Nhơn Trạch).
+    expect(await samplePlan2050(layer, 106.92, 10.70, async (u) => (urls.push(u), null), './')).toBeNull();
+    expect(urls).toEqual([]);
   });
 });

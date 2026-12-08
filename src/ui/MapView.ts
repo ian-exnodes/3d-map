@@ -1,4 +1,4 @@
-import { type GeoJSONSource, LngLat, Map as MapLibreMap, Marker, NavigationControl, ScaleControl, setWorkerUrl } from 'maplibre-gl';
+import { addProtocol, type GeoJSONSource, LngLat, Map as MapLibreMap, Marker, NavigationControl, ScaleControl, setWorkerUrl } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 // Let Vite bundle MapLibre's module worker (its default URL lookup breaks after bundling).
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -8,7 +8,7 @@ import { DEFAULT_LOCATION } from '../config';
 import type { BBox } from '../data/types';
 
 import { OFM_STYLE } from '../data/openfreemap';
-import { PLAN2050_SOURCE, type Plan2050Layer, plan2050Tiles } from '../land/plan2050';
+import { loadPlan2050Tile, PLAN2050_PROTOCOL, PLAN2050_SOURCE, type Plan2050Layer, plan2050ProtocolTiles } from '../land/plan2050';
 
 /** OpenFreeMap dark style (OSM data, no key, no rate limit — #17). */
 const STYLE = OFM_STYLE;
@@ -43,11 +43,6 @@ export class MapView {
     this.map = new MapLibreMap({ container, style, center, zoom, attributionControl: { compact: true } });
     this.map.addControl(new NavigationControl({ showCompass: true }), 'bottom-right');
     this.map.addControl(new ScaleControl({ unit: 'metric' }), 'bottom-left');
-    // The QH 2050 bounds are a rectangle but tiles exist only inside the city (#64): the missing
-    // ones are expected, so their errors are dropped. Others are logged as MapLibre does by default.
-    this.map.on('error', (e) => {
-      if ((e as { sourceId?: string }).sourceId !== 'plan2050') console.error(e.error);
-    });
     // Prefer Vietnamese names on the basemap.
     this.map.on('style.load', () => {
       for (const layer of this.map.getStyle().layers ?? []) {
@@ -374,9 +369,11 @@ export class MapView {
       this.plan2050Source = null;
     }
     if (!m.getSource('plan2050')) {
+      registerPlan2050Protocol();
       m.addSource('plan2050', {
         type: 'raster',
-        tiles: [plan2050Tiles(layer)],
+        // Custom protocol: tiles that do not exist are skipped instead of 404ing.
+        tiles: [plan2050ProtocolTiles(layer)],
         tileSize: 256,
         minzoom: layer.minzoom,
         // Beyond maxzoom MapLibre overscales the z12 tiles.
@@ -445,4 +442,12 @@ export function bboxAround(lon: number, lat: number, halfMeters = 400): BBox {
 function areaKm2(b: BBox): number {
   const lat = ((b.south + b.north) / 2) * (Math.PI / 180);
   return (b.east - b.west) * 111.32 * Math.cos(lat) * (b.north - b.south) * 110.574;
+}
+
+let plan2050Protocol = false;
+/** Registers the 'plan2050://' tile protocol once (#64). */
+function registerPlan2050Protocol() {
+  if (plan2050Protocol) return;
+  plan2050Protocol = true;
+  addProtocol(PLAN2050_PROTOCOL, (params, abort) => loadPlan2050Tile(params.url, abort.signal));
 }
