@@ -6,7 +6,7 @@ import { GROUP_COLOR, GROUP_LABEL, LAND_TYPES, landColor, landGroup, landType } 
 import { filterOutliers, loadLive, loadMarket, marketProxy, marketStats, nearby, type NearbyListing, parseListingsCsv, setMarketProxy } from '../land/market';
 import { loadOsmParcels } from '../land/osmParcels';
 import { makeParcel } from '../land/parcels';
-import { inPlan2050Bounds, loadTilePixels, PLAN2050_DISCLAIMER, PLAN2050_LAYERS, PLAN2050_SOURCE, type Plan2050LayerId, type Plan2050Sample, samplePlan2050 } from '../land/plan2050';
+import { loadTilePixels, plan2050HasTileAt, PLAN2050_DISCLAIMER, PLAN2050_LAYERS, PLAN2050_SOURCE, type Plan2050LayerId, type Plan2050Sample, samplePlan2050 } from '../land/plan2050';
 import { inHcm, interiorPoint, loadPlanning, lotMismatchNote, PLANNING_DISCLAIMER, type PlanningInfo, planningToGeoJson, portalLink } from '../land/planning';
 import type { Access, LandGroup, LegalStatus, Listing, MarketStats, Parcel, ParcelShape, Street } from '../land/types';
 import { type Assumptions, defaultAssumptions, DISCLAIMER, ringCenter, type Valuation, valueParcel } from '../land/valuation';
@@ -483,7 +483,7 @@ export class LandPanel {
     }
     const [lon, lat] = interiorPoint(p.ring);
     const layers = Object.values(PLAN2050_LAYERS);
-    if (!layers.some((l) => inPlan2050Bounds(l, lon, lat))) {
+    if (!layers.some((l) => plan2050HasTileAt(l, lon, lat))) {
       this.p2050 = { parcelId: p.id, status: 'outside', samples: {} };
       return void this.renderPlan2050();
     }
@@ -492,8 +492,13 @@ export class LandPanel {
     // A failed tile is "not found here", never an error that could break the other tabs.
     const found = await Promise.all(layers.map((l) => samplePlan2050(l, lon, lat, loadTilePixels).catch(() => null)));
     if (seq !== this.p2050Seq) return; // another parcel was selected meanwhile
+    // Neither drawing covers the point (e.g. Nhơn Trạch, inside the bounds but outside the city): hide the block.
+    if (found.every((r) => r === 'outside')) {
+      this.p2050 = { parcelId: p.id, status: 'outside', samples: {} };
+      return void this.renderPlan2050();
+    }
     const samples: Partial<Record<Plan2050LayerId, Plan2050Sample | null>> = {};
-    layers.forEach((l, i) => (samples[l.id] = found[i]));
+    layers.forEach((l, i) => (samples[l.id] = found[i] === 'outside' ? null : found[i]));
     this.p2050 = { parcelId: p.id, status: 'ok', samples };
     this.renderPlan2050();
     if (this.tab === 'value') this.renderValuation();

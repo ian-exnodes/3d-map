@@ -4,6 +4,7 @@ import {
   hasPlan2050Tile,
   inPlan2050Bounds,
   loadPlan2050Tile,
+  plan2050HasTileAt,
   lngLatToTilePixel,
   nearestClass,
   type Plan2050Layer,
@@ -137,10 +138,10 @@ describe('classifyWindow', () => {
 describe('samplePlan2050', () => {
   const urbanTile = image(256, 256, () => [230, 120, 60, 255]);
 
-  it('returns null outside the bounds without loading anything', async () => {
+  it("returns 'outside' outside the bounds without loading anything", async () => {
     const urls: string[] = [];
     const r = await samplePlan2050(layer, 105.85, 21.03, async (u) => (urls.push(u), urbanTile), 'https://x.test/app/');
-    expect(r).toBeNull();
+    expect(r).toBe('outside');
     expect(urls).toEqual([]);
   });
 
@@ -165,6 +166,12 @@ describe('samplePlan2050', () => {
     const white = image(256, 256, () => [255, 255, 255, 255]);
     expect(await samplePlan2050(layer, 106.7, 10.78, async () => white, './')).toBeNull();
   });
+
+  it("returns 'outside' on a transparent pixel (beyond the city mask), even with colour around it", async () => {
+    // Point is pixel (2, 158) of tile 3262/1924: transparent there, urban everywhere else.
+    const holed = image(256, 256, (x, y) => (x === 2 && y === 158 ? [0, 0, 0, 0] : [230, 120, 60, 255]));
+    expect(await samplePlan2050(layer, 106.7, 10.78, async () => holed, './')).toBe('outside');
+  });
 });
 
 describe('tile index and protocol (#64)', () => {
@@ -178,6 +185,9 @@ describe('tile index and protocol (#64)', () => {
     expect(hasPlan2050Tile('landuse', 12, 3262, 1924)).toBe(true); // Quận 1
     expect(hasPlan2050Tile('landuse', 12, 3264, 1925)).toBe(false); // Nhơn Trạch, outside the city
     expect(hasPlan2050Tile('nope', 12, 3262, 1924)).toBe(false);
+    expect(plan2050HasTileAt(PLAN2050_LAYERS.landuse, 106.7, 10.78)).toBe(true);
+    expect(plan2050HasTileAt(PLAN2050_LAYERS.landuse, 106.92, 10.7)).toBe(false); // Nhơn Trạch
+    expect(plan2050HasTileAt(PLAN2050_LAYERS.buildability, 105.85, 21.03)).toBe(false); // Hà Nội
   });
 
   it('builds protocol URLs per layer', () => {
@@ -205,10 +215,10 @@ describe('tile index and protocol (#64)', () => {
     await expect(loadPlan2050Tile('plan2050://other/12/1/1', undefined, './', fetchFn)).rejects.toThrow('Bad plan2050');
   });
 
-  it('samplePlan2050 skips tiles that do not exist', async () => {
+  it("samplePlan2050 answers 'outside' for tiles that do not exist, without a request", async () => {
     const urls: string[] = [];
     // Inside the bounds rectangle, outside the city (Nhơn Trạch).
-    expect(await samplePlan2050(layer, 106.92, 10.70, async (u) => (urls.push(u), null), './')).toBeNull();
+    expect(await samplePlan2050(layer, 106.92, 10.70, async (u) => (urls.push(u), null), './')).toBe('outside');
     expect(urls).toEqual([]);
   });
 });

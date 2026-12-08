@@ -111,6 +111,13 @@ export function inPlan2050Bounds(layer: Plan2050Layer, lng: number, lat: number)
   return lng >= w && lng <= e && lat >= s && lat <= n;
 }
 
+/** True when the layer has a maxzoom tile at the point (no request; the pixel may still be outside the mask). */
+export function plan2050HasTileAt(layer: Plan2050Layer, lng: number, lat: number): boolean {
+  if (!inPlan2050Bounds(layer, lng, lat)) return false;
+  const t = lngLatToTilePixel(lng, lat, layer.maxzoom);
+  return hasPlan2050Tile(layer.id, layer.maxzoom, t.x, t.y);
+}
+
 /** Web Mercator XYZ tile containing a point, and the integer pixel inside that tile. */
 export function lngLatToTilePixel(lng: number, lat: number, z: number, tileSize = 256): { x: number; y: number; px: number; py: number } {
   const n = 2 ** z;
@@ -205,18 +212,24 @@ export type PixelLoader = (url: string) => Promise<{ data: Uint8ClampedArray; wi
 
 const hex = (c: Rgb) => `#${c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('')}`;
 
-/** Class of a layer at a point, read from its maxzoom tile; null outside, on a missing tile (not requested) or when unclear. */
-export async function samplePlan2050(layer: Plan2050Layer, lng: number, lat: number, loadPixels: PixelLoader, root = APP_ROOT): Promise<Plan2050Sample | null> {
-  if (!inPlan2050Bounds(layer, lng, lat)) return null;
+/**
+ * Class of a layer at a point, read from its maxzoom tile.
+ * 'outside' when the drawing does not cover the point: outside the bounds, no tile there (not
+ * requested), or a transparent pixel (beyond the city mask). null when the tile failed or the
+ * colour is unclear.
+ */
+export async function samplePlan2050(layer: Plan2050Layer, lng: number, lat: number, loadPixels: PixelLoader, root = APP_ROOT): Promise<Plan2050Sample | 'outside' | null> {
+  if (!inPlan2050Bounds(layer, lng, lat)) return 'outside';
   const z = layer.maxzoom;
   const t = lngLatToTilePixel(lng, lat, z);
-  if (!hasPlan2050Tile(layer.id, z, t.x, t.y)) return null;
+  if (!hasPlan2050Tile(layer.id, z, t.x, t.y)) return 'outside';
   const url = rootUrl(layer.tiles.replace('{z}', String(z)).replace('{x}', String(t.x)).replace('{y}', String(t.y)), root);
   const img = await loadPixels(url);
   if (!img) return null;
   // Tiles are 256 px, but scale in case a loader returns another size.
   const cx = Math.min(img.width - 1, Math.floor((t.px * img.width) / 256));
   const cy = Math.min(img.height - 1, Math.floor((t.py * img.height) / 256));
+  if (img.data[(cy * img.width + cx) * 4 + 3] < 128) return 'outside';
   const hit = classifyWindow(img.data, img.width, img.height, cx, cy, layer.classes);
   if (!hit) return null;
   return {
